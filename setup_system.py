@@ -27,14 +27,14 @@ def check_environment():
         missing_vars.append("QDRANT_API_KEY")
     
     if missing_vars:
-        print(f"❌ Missing environment variables: {', '.join(missing_vars)}")
+        print(f"Missing environment variables: {', '.join(missing_vars)}")
         print("\nPlease set the following environment variables:")
         for var in missing_vars:
             print(f"  export {var}=your_value_here")
         print("\nOr create a .env file with these variables.")
         return False
     
-    print("✅ Environment configuration OK")
+    print("Environment configuration OK")
     return True
 
 def check_data_files():
@@ -52,10 +52,10 @@ def check_data_files():
             missing_files.append(file_path)
     
     if missing_files:
-        print(f"❌ Missing data files: {', '.join(missing_files)}")
+        print(f"Missing data files: {', '.join(missing_files)}")
         return False
     
-    print("✅ Data files OK")
+    print("Data files OK")
     return True
 
 def setup_rag_system(force_rebuild: bool = False):
@@ -72,7 +72,7 @@ def setup_rag_system(force_rebuild: bool = False):
         legal_docs = data_loader.load_legal_corpus()
         
         if not legal_docs:
-            print("❌ No legal documents loaded")
+            print("No legal documents loaded")
             return None
         
         # Prepare documents for indexing
@@ -80,10 +80,10 @@ def setup_rag_system(force_rebuild: bool = False):
         documents = data_loader.prepare_documents_for_indexing()
         
         if not documents:
-            print("❌ No documents prepared for indexing")
+            print("No documents prepared for indexing")
             return None
         
-        print(f"📚 Prepared {len(documents)} documents for indexing")
+        print(f"Prepared {len(documents)} documents for indexing")
         
         # Initialize RAG system with component-by-component error handling
         print("Initializing RAG system components...")
@@ -92,52 +92,52 @@ def setup_rag_system(force_rebuild: bool = False):
             print("  - Initializing text processor...")
             from utils.text_processor import VietnameseTextProcessor
             text_processor = VietnameseTextProcessor()
-            print("  ✅ Text processor initialized")
+            print("  Text processor initialized")
         except Exception as e:
-            print(f"  ❌ Text processor error: {e}")
+            print(f"  Text processor error: {e}")
             raise
         
         try:
             print("  - Initializing vector store...")
             from main.vector_store import QdrantVectorStore
             vector_store = QdrantVectorStore()
-            print("  ✅ Vector store initialized")
+            print("  Vector store initialized")
         except Exception as e:
-            print(f"  ❌ Vector store error: {e}")
+            print(f"  Vector store error: {e}")
             raise
         
         try:
             print("  - Initializing BM25 retriever...")
             from main.bm25_retriever import BM25Retriever
             bm25_retriever = BM25Retriever()
-            print("  ✅ BM25 retriever initialized")
+            print("  BM25 retriever initialized")
         except Exception as e:
-            print(f"  ❌ BM25 retriever error: {e}")
+            print(f"  BM25 retriever error: {e}")
             raise
         
         try:
             print("  - Initializing complete RAG system...")
             rag_system = VietnameseLegalRAG()
-            print("  ✅ RAG system initialized")
+            print("  RAG system initialized")
         except Exception as e:
-            print(f"  ❌ RAG system initialization error: {e}")
+            print(f"  RAG system initialization error: {e}")
             raise
         
         # Setup indices
         print("Building indices (this may take a while)...")
         rag_system.setup_indices(documents, force_rebuild=force_rebuild)
         
-        print("✅ RAG system setup completed")
+        print("RAG system setup completed")
         return rag_system
         
     except UnicodeDecodeError as e:
-        print(f"❌ Encoding error setting up RAG system: {e}")
-        print("💡 Try running: python cleanup.py")
-        print("💡 Then run setup again: python setup_system.py")
+        print(f"Encoding error setting up RAG system: {e}")
+        print("Try running: python cleanup.py")
+        print("Then run setup again: python setup_system.py")
         return None
     except Exception as e:
-        print(f"❌ Error setting up RAG system: {e}")
-        print("💡 For encoding issues, try: python cleanup.py")
+        print(f"Error setting up RAG system: {e}")
+        print("For encoding issues, try: python cleanup.py")
         import traceback
         print("Full error traceback:")
         traceback.print_exc()
@@ -174,16 +174,16 @@ def display_system_status(rag_system):
     
     status = rag_system.get_system_status()
     
-    print(f"🤖 LLM Available: {'✅' if status['llm_available'] else '❌'}")
-    print(f"🔍 Vector Store: {'✅' if status['vector_store_available'] else '❌'}")
-    print(f"📊 BM25 Retriever: {'✅' if status['bm25_available'] else '❌'}")
-    print(f"🔑 Google API: {'✅' if status['google_api_configured'] else '❌'}")
-    print(f"☁️  QDrant Cloud: {'✅' if status['qdrant_configured'] else '❌'}")
+    print(f"LLM Available: {'OK' if status['llm_available'] else 'FAIL'}")
+    print(f"Vector Store: {'OK' if status['vector_store_available'] else 'FAIL'}")
+    print(f"BM25 Retriever: {'OK' if status['bm25_available'] else 'FAIL'}")
+    print(f"Google API: {'OK' if status['google_api_configured'] else 'FAIL'}")
+    print(f"QDrant Cloud: {'OK' if status['qdrant_configured'] else 'FAIL'}")
     
     # Vector store info
     if 'vector_store_info' in status and status['vector_store_info']:
         info = status['vector_store_info']
-        print(f"\n📚 Vector Store Info:")
+        print(f"\nVector Store Info:")
         print(f"  - Collection: {info.get('name', 'N/A')}")
         print(f"  - Documents: {info.get('points_count', 0):,}")
         vectors_count = info.get('vectors_count')
@@ -192,23 +192,23 @@ def display_system_status(rag_system):
     # BM25 stats
     if 'bm25_stats' in status and status['bm25_stats']:
         stats = status['bm25_stats']
-        print(f"\n📊 BM25 Index Stats:")
+        print(f"\nBM25 Index Stats:")
         print(f"  - Documents: {stats.get('total_documents', 0):,}")
         print(f"  - Vocabulary: {stats.get('vocabulary_size', 0):,}")
         print(f"  - Avg Doc Length: {stats.get('average_document_length', 0):.1f}")
 
 def main():
     """Main setup function"""
-    print("🏛️  Vietnamese Legal Chatbot - Setup")
+    print("Vietnamese Legal Chatbot - Setup")
     print("="*50)
     
     # Check prerequisites
     if not check_environment():
-        print("\n❌ Environment check failed. Please configure your environment variables.")
+        print("\nEnvironment check failed. Please configure your environment variables.")
         sys.exit(1)
     
     if not check_data_files():
-        print("\n❌ Data file check failed. Please ensure all data files are present.")
+        print("\nData file check failed. Please ensure all data files are present.")
         sys.exit(1)
     
     # Parse command line arguments
@@ -216,13 +216,13 @@ def main():
     run_tests = "--test" in sys.argv or "-t" in sys.argv
     
     if force_rebuild:
-        print("\n🔄 Force rebuild mode enabled")
+        print("\nForce rebuild mode enabled")
     
     # Setup RAG system
     rag_system = setup_rag_system(force_rebuild=force_rebuild)
     
     if not rag_system:
-        print("\n❌ RAG system setup failed")
+        print("\nRAG system setup failed")
         sys.exit(1)
     
     # Display system status
@@ -232,7 +232,7 @@ def main():
     if run_tests:
         test_system(rag_system)
     
-    print("\n✅ Setup completed successfully!")
+    print("\nSetup completed successfully!")
     print("\nYou can now run the Streamlit app:")
     print("  streamlit run app.py")
     

@@ -36,7 +36,7 @@ class VietnameseLegalChatbot:
         self.rag_system: Optional[VietnameseLegalRAG] = None
         self.initialization_status = {
             "status": "initializing", 
-            "message": "🚀 Đang khởi tạo hệ thống trợ lý pháp lý...",
+            "message": "Đang khởi tạo hệ thống trợ lý pháp lý...",
             "progress": 0,
             "details": "Chuẩn bị khởi động..."
         }
@@ -64,7 +64,7 @@ class VietnameseLegalChatbot:
                 # Phase 1: Data Loading
                 self.initialization_status.update({
                     "status": "loading_data", 
-                    "message": "📚 Đang tải dữ liệu pháp luật Việt Nam...",
+                    "message": "Đang tải dữ liệu pháp luật Việt Nam...",
                     "progress": 10,
                     "details": "Đọc tệp dữ liệu từ thư mục..."
                 })
@@ -83,7 +83,7 @@ class VietnameseLegalChatbot:
                 if not documents:
                     self.initialization_status.update({
                         "status": "error", 
-                        "message": "❌ Không thể tải dữ liệu pháp luật",
+                        "message": "Không thể tải dữ liệu pháp luật",
                         "progress": 0,
                         "details": "Kiểm tra thư mục data và tệp dữ liệu"
                     })
@@ -92,7 +92,7 @@ class VietnameseLegalChatbot:
                 # Phase 2: RAG System Initialization
                 self.initialization_status.update({
                     "status": "initializing_rag", 
-                    "message": "🤖 Đang khởi tạo hệ thống RAG...",
+                    "message": "Đang khởi tạo hệ thống RAG...",
                     "progress": 30,
                     "details": f"Đã tải {len(documents):,} tài liệu pháp luật"
                 })
@@ -109,7 +109,7 @@ class VietnameseLegalChatbot:
                 # Phase 3: Index Building
                 self.initialization_status.update({
                     "status": "building_indices", 
-                    "message": "🔍 Đang xây dựng chỉ mục tìm kiếm...",
+                    "message": "Đang xây dựng chỉ mục tìm kiếm...",
                     "progress": 60,
                     "details": "Kiểm tra chỉ mục hiện có..."
                 })
@@ -121,7 +121,7 @@ class VietnameseLegalChatbot:
                     
                     if not collection_info or not bm25_loaded:
                         self.initialization_status.update({
-                            "message": "🏗️ Đang xây dựng chỉ mục lần đầu...",
+                            "message": "Đang xây dựng chỉ mục lần đầu...",
                             "progress": 70,
                             "details": "Quá trình này có thể mất vài phút..."
                         })
@@ -139,7 +139,7 @@ class VietnameseLegalChatbot:
                         
                 except Exception as e:
                     self.initialization_status.update({
-                        "message": "🏗️ Đang xây dựng chỉ mục mới...",
+                        "message": "Đang xây dựng chỉ mục mới...",
                         "progress": 70,
                         "details": f"Xây dựng lại do lỗi: {str(e)[:50]}..."
                     })
@@ -164,7 +164,7 @@ class VietnameseLegalChatbot:
                 # Success
                 self.initialization_status.update({
                     "status": "ready", 
-                    "message": "✅ Trợ lý pháp lý đã sẵn sàng phục vụ!",
+                    "message": "Trợ lý pháp lý đã sẵn sàng phục vụ!",
                     "progress": 100,
                     "details": f"Hệ thống hoạt động với {len(documents):,} tài liệu"
                 })
@@ -172,7 +172,7 @@ class VietnameseLegalChatbot:
             except Exception as e:
                 self.initialization_status.update({
                     "status": "error", 
-                    "message": f"❌ Lỗi khởi tạo: {str(e)}",
+                    "message": f"Lỗi khởi tạo: {str(e)}",
                     "progress": 0,
                     "details": "Kiểm tra cấu hình và thử lại"
                 })
@@ -215,19 +215,19 @@ class VietnameseLegalChatbot:
             # System ready - show comprehensive status
             indicators = []
             if status.get('llm_available'):
-                indicators.append("🤖 LLM")
+                indicators.append("LLM")
             if status.get('vector_store_available'):
-                indicators.append("🔍 Vector Store")
+                indicators.append("Vector Store")
             if status.get('bm25_available'):
-                indicators.append("📊 BM25")
+                indicators.append("BM25")
             if status.get('reranking_enabled') and status.get('reranker_available'):
-                indicators.append("🎯 Reranker")
+                indicators.append("Reranker")
             
             uptime_hours = status["uptime"] / 3600
             
             return f"""
             <div class="status-ready">
-                <h3>✅ Hệ thống hoạt động</h3>
+                <h3>Hệ thống hoạt động</h3>
                 <p><strong>Thành phần:</strong> {', '.join(indicators)}</p>
                 <p><strong>Thời gian hoạt động:</strong> {uptime_hours:.1f} giờ</p>
                 <p><strong>Truy vấn:</strong> {status['metrics']['total_queries']} 
@@ -237,7 +237,7 @@ class VietnameseLegalChatbot:
         elif init_status["status"] == "error":
             return f"""
             <div class="status-error">
-                <h3>❌ Lỗi hệ thống</h3>
+                <h3>Lỗi hệ thống</h3>
                 <p>{init_status['message']}</p>
                 <p class="status-details">{init_status['details']}</p>
             </div>
@@ -278,17 +278,17 @@ class VietnameseLegalChatbot:
         Core message processing with enhanced error handling and metrics
         """
         start_time = time.time()
-        processing_status = "🤔 Đang suy nghĩ..."
+        processing_status = "Đang suy nghĩ..."
         
         # Check if system is ready
         if self.initialization_status["status"] != "ready" or not self.rag_system:
-            error_response = f"⚠️ {self.initialization_status['message']}"
+            error_response = f"{self.initialization_status['message']}"
             history.append({"role": "user", "content": message})
             history.append({"role": "assistant", "content": error_response})
-            return history, "", "❌ Hệ thống chưa sẵn sàng"
+            return history, "", "Hệ thống chưa sẵn sàng"
         
         if not message.strip():
-            return history, "", "💬 Nhập câu hỏi để bắt đầu"
+            return history, "", "Nhập câu hỏi để bắt đầu"
         
         try:
             # Update metrics
@@ -316,12 +316,12 @@ class VietnameseLegalChatbot:
             session["metrics"]["queries"] += 1
             
             # Show processing status
-            processing_status = "🔍 Đang tìm kiếm tài liệu..."
+            processing_status = "Đang tìm kiếm tài liệu..."
             
             # Process query through RAG system
             result = self.rag_system.answer_question(message.strip())
             
-            processing_status = "✍️ Đang tạo câu trả lời..."
+            processing_status = "Đang tạo câu trả lời..."
             
             # Format response with enhanced context
             response = result['answer']
@@ -337,7 +337,7 @@ class VietnameseLegalChatbot:
                 refinement = result['question_refinement']
                 if refinement.get('refinement_steps'):
                     refinement_summary = self.rag_system.question_refiner.get_refinement_summary(refinement)
-                    refinement_info = f"\n\n*🔧 Câu hỏi đã được tối ưu: {refinement_summary}*"
+                    refinement_info = f"\n\n*Câu hỏi đã được tối ưu: {refinement_summary}*"
             
             # Add search and source information (if enabled)
             if Config.SHOW_SEARCH_TRIGGER_INFO or Config.SHOW_SOURCE_INFO:
@@ -345,17 +345,17 @@ class VietnameseLegalChatbot:
                     # Search was triggered due to insufficient information
                     if result.get('fallback_used') and result.get('search_results'):
                         if Config.SHOW_SEARCH_TRIGGER_INFO:
-                            source_info = "\n\n*🔍➡️🌐 Không tìm thấy đủ thông tin trong tài liệu tham khảo nên đã tự động tìm kiếm trên web.*"
+                            source_info = "\n\n*Không tìm thấy đủ thông tin trong tài liệu tham khảo nên đã tự động tìm kiếm trên web.*"
                         self.metrics["fallback_queries"] += 1
                     else:
                         if Config.SHOW_SEARCH_TRIGGER_INFO:
-                            source_info = "\n\n*🔍 Đã kích hoạt tìm kiếm tự động.*"
+                            source_info = "\n\n*Đã kích hoạt tìm kiếm tự động.*"
                         self.metrics["fallback_queries"] += 1
                 elif result.get('fallback_used'):
                     self.metrics["fallback_queries"] += 1
                     if result.get('search_results'):
                         if Config.SHOW_SOURCE_INFO:
-                            source_info = "\n\n*🌐 Thông tin này được tìm kiếm từ web do không tìm thấy đủ thông tin trong cơ sở dữ liệu pháp luật nội bộ.*"
+                            source_info = "\n\n*Thông tin này được tìm kiếm từ web do không tìm thấy đủ thông tin trong cơ sở dữ liệu pháp luật nội bộ.*"
                 else:
                     # Check if this was a rejected non-legal question
                     if result.get('rejected_non_legal'):
@@ -364,7 +364,7 @@ class VietnameseLegalChatbot:
                     else:
                         self.metrics["successful_queries"] += 1
                         if Config.SHOW_SOURCE_INFO:
-                            source_info = f"\n\n*📚 Dựa trên {len(result.get('retrieved_documents', []))} tài liệu pháp luật.*"
+                            source_info = f"\n\n*Dựa trên {len(result.get('retrieved_documents', []))} tài liệu pháp luật.*"
             else:
                 # Update metrics without showing info
                 if result.get('rejected_non_legal'):
@@ -399,24 +399,24 @@ class VietnameseLegalChatbot:
             if result.get('rejected_non_legal'):
                 docs_info = self._format_legal_guidance()
             
-            processing_status = f"✅ Hoàn thành ({response_time:.1f}s)"
+            processing_status = f"Hoàn thành ({response_time:.1f}s)"
             
             return history, docs_info, processing_status
             
         except Exception as e:
-            error_response = f"❌ Lỗi xử lý: {str(e)}"
+            error_response = f"Lỗi xử lý: {str(e)}"
             history.append({"role": "user", "content": message})
             history.append({"role": "assistant", "content": error_response})
-            processing_status = f"❌ Lỗi: {str(e)[:50]}..."
+            processing_status = f"Lỗi: {str(e)[:50]}..."
             return history, "", processing_status
     
     def _format_retrieved_documents(self, documents):
         """Format retrieved documents with simplified styling"""
         if not documents:
-            return "📄 **Không tìm thấy tài liệu tham khảo**"
+            return " **Không tìm thấy tài liệu tham khảo**"
         
         try:
-            docs_html = f"## 📄 Tài liệu tham khảo ({len(documents)} tài liệu)\n\n"
+            docs_html = f"##  Tài liệu tham khảo ({len(documents)} tài liệu)\n\n"
             
             for i, doc in enumerate(documents, 1):
                 # Safe access to document properties
@@ -427,21 +427,21 @@ class VietnameseLegalChatbot:
                 # Truncate content for display
                 display_content = content[:200] + "..." if len(content) > 200 else content
                 
-                docs_html += f"### 📄 {i}. ({law_id}) {title}\n"
-                docs_html += f"**📝 Nội dung:** {display_content}\n\n"
+                docs_html += f"### {i}. ({law_id}) {title}\n"
+                docs_html += f"** Nội dung:** {display_content}\n\n"
                 docs_html += "---\n\n"
             
             return docs_html
         except Exception as e:
-            return f"📄 **Lỗi hiển thị tài liệu: {str(e)}**"
+            return f" **Lỗi hiển thị tài liệu: {str(e)}**"
     
     def _format_legal_guidance(self):
         """Format legal guidance for rejected non-legal questions"""
-        return """## 📚 Hướng dẫn sử dụng trợ lý pháp lý
+        return """## Hướng dẫn sử dụng trợ lý pháp lý
 
 Câu hỏi của bạn không thuộc lĩnh vực pháp luật mà tôi có thể hỗ trợ.
 
-### ⚖️ Tôi có thể giúp bạn với:
+### Tôi có thể giúp bạn với:
 - **Doanh nghiệp**: Thành lập, giải thể, vốn điều lệ, giấy phép kinh doanh
 - **Lao động**: Hợp đồng lao động, lương, nghỉ phép, sa thải, bảo hiểm
 - **Thuế**: Kê khai thuế, miễn thuế, thuế thu nhập cá nhân/doanh nghiệp
@@ -450,7 +450,7 @@ Câu hỏi của bạn không thuộc lĩnh vực pháp luật mà tôi có th�
 - **Dân sự**: Hợp đồng, tranh chấp, bồi thường, quyền sở hữu
 - **Hành chính**: Thủ tục pháp lý, giấy tờ, cơ quan nhà nước
 
-### 💡 Gợi ý:
+### Gợi ý:
 Hãy đặt câu hỏi cụ thể về các vấn đề pháp lý trên để nhận được hỗ trợ tốt nhất!"""
     
     def get_sample_questions(self):
@@ -475,11 +475,6 @@ Hãy đặt câu hỏi cụ thể về các vấn đề pháp lý trên để nh
                 "Hợp đồng mua bán nhà đất cần giấy tờ gì?",
                 "Quy trình chuyển nhượng quyền sử dụng đất?",
                 "Thủ tục cấp sổ đỏ?"
-            ],
-            "Gia đình": [
-                "Thủ tục ly hôn thuận tình?",
-                "Quyền thừa kế của con cái?",
-                "Quy định về nuôi con nuôi?"
             ]
         }
 
@@ -508,22 +503,22 @@ def create_chatbot_interface():
     with gr.Blocks(
         css=css, 
         title="Trợ lý Pháp lý Việt Nam", 
-        theme=gr.themes.Soft(primary_hue="blue", neutral_hue="slate"), 
+        theme=gr.themes.Default(),
         analytics_enabled=False
     ) as interface:
         
-        # 2. HEADER MỚI: Căn giữa, thêm viền và màu nền nhẹ
+        # Enhanced header with simple styling
         gr.HTML("""
-        <div style="text-align: center; padding: 20px; background: #f8f9fa; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-            <h1 style="color: #1e3a8a; margin: 0; font-family: sans-serif;">⚖️ Trợ lý Pháp lý Việt Nam</h1>
-            <p style="color: #64748b; margin-top: 8px; font-size: 1.1em;">Hệ thống tư vấn pháp luật thông minh thế hệ mới</p>
+        <div class="main-header">
+            <h1>Trợ lý Pháp lý Việt Nam</h1>
+            <p>Hệ thống tư vấn pháp luật thông minh</p>
         </div>
         """)
         
         with gr.Row(elem_classes="main-container"):
             # Left sidebar - Sample questions with dropdowns
             with gr.Column(scale=2, min_width=280):
-                gr.HTML('<div class="sidebar-header">Câu hỏi mẫu</div>')
+                gr.HTML('<div class="sidebar-header"> Câu hỏi mẫu</div>')
                 
                 # Sample questions as simple buttons instead of dropdowns
                 sample_categories = chatbot.get_sample_questions()
@@ -544,7 +539,7 @@ def create_chatbot_interface():
             with gr.Column(scale=5, min_width=500):
                 # Simplified chat interface
                 chatbot_component = gr.Chatbot(
-                    label="💬 Trợ lý Pháp lý",
+                    label="Trợ lý Pháp lý",
                     elem_classes="chat-container-main",
                     height=500,
                     show_copy_button=True
@@ -559,18 +554,18 @@ def create_chatbot_interface():
                         lines=1,
                         elem_classes="main-input"
                     )
-                    send_button = gr.Button("Gửi", variant="primary", scale=1, elem_classes="send-button")
+                    send_button = gr.Button(" Gửi", variant="primary", scale=1, elem_classes="send-button")
                 
                 # Control buttons
                 with gr.Row():
-                    clear_chat_btn = gr.Button("🗑️ Xóa cuộc trò chuyện", size="sm", variant="secondary")
+                    clear_chat_btn = gr.Button("Xóa cuộc trò chuyện", size="sm", variant="secondary")
             
             # Right sidebar - Reference documents (expanded)
             with gr.Column(scale=3, min_width=350):
                 # Enhanced documents display
                 docs_display = gr.Markdown(
-                    value="📄 **Tài liệu tham khảo sẽ hiển thị ở đây**",
-                    label="📚 Cơ sở pháp lý",
+                    value=" **Tài liệu tham khảo sẽ hiển thị ở đây**",
+                    label="Cơ sở pháp lý",
                     elem_classes="docs-display"
                 )
         
@@ -616,7 +611,7 @@ def create_chatbot_interface():
                 return gradio_history, "", docs_info
                 
             except Exception as e:
-                error_msg = f"❌ Lỗi xử lý: {str(e)}"
+                error_msg = f"Lỗi xử lý: {str(e)}"
                 history.append([message, error_msg])
                 return history, "", ""
         
@@ -658,9 +653,9 @@ def create_chatbot_interface():
 
 def main():
     """Enhanced main application entry point"""
-    print("🚀 Khởi động Trợ lý Pháp lý Việt Nam với Gradio...")
-    print("🎨 Sử dụng theme màu cờ Việt Nam và thiết kế hiện đại")
-    print("⚡ Hệ thống động với cập nhật real-time")
+    print("Khởi động Trợ lý Pháp lý Việt Nam với Gradio...")
+    print("Sử dụng theme màu cờ Việt Nam và thiết kế hiện đại")
+    print("Hệ thống động với cập nhật real-time")
     
     # Create and launch the enhanced interface
     interface = create_chatbot_interface()

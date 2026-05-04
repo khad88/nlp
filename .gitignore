@@ -14,8 +14,10 @@ ENV/
 .ipynb_checkpoints/
 
 # Data and Indices (Very important for NLP projects)
-data/
-index/
+data/*
+!data/.gitkeep
+index/*
+!index/.gitkeep
 *.pkl
 *.bin
 *.model
